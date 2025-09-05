@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Commandments ng Polygamy ni King Solomon</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+            transition: all 2s ease-in-out;
+        }
+        
+        .hue-shift {
+            filter: hue-rotate(360deg) saturate(150%);
+            transition: filter 2s ease-in-out;
+        }
+        
+        .commandment-row:hover {
+            transform: scale(1.02);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-container {
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        .image-container.show {
+            opacity: 1;
+        }
+        
+        .color-cycle {
+            animation: colorCycle 4s infinite;
+        }
+        
+        @keyframes colorCycle {
+            0% { color: #ef4444; }
+            25% { color: #f97316; }
+            50% { color: #eab308; }
+            75% { color: #22c55e; }
+            100% { color: #ef4444; }
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const App = () => {
+            const [selectedCommandment, setSelectedCommandment] = useState(null);
+            
+            const commandments = [
+                {
+                    number: 1,
+                    title: "Ayoko na sa Monogamy",
+                    description: "9 taong sakit bagong taon bagong ex... break na tayo sa monogamy!",
+                    image: "https://picsum.photos/seed/polygamy1/300/200.jpg"
+                },
+                {
+                    number: 2,
+                    title: "Kakasubok ko lang sa 2nd Relationship",
+                    description: "Nakamove on na ako sa monogamy... cheat ka ba e green flag?",
+                    image: "https://picsum.photos/seed/polygamy2/300/200.jpg"
+                },
+                {
+                    number: 3,
+                    title: "Kapag Hindi Pala Sakin ang Monogamy",
+                    description: "Bigamy putangina anong hindi makamove on... 1 is to many to tayo!",
+                    image: "https://picsum.photos/seed/polygamy3/300/200.jpg"
+                },
+                {
+                    number: 4,
+                    title: "Polygamy Law for Muslim",
+                    description: "Isumbong kita sa korte lahat ng mga tao may nararamdaman...",
+                    image: "https://picsum.photos/seed/polygamy4/300/200.jpg"
+                },
+                {
+                    number: 5,
+                    title: "Minamadali o Hinihintay",
+                    description: "Tunay na pagmamahal minamadali o hinihintay... kaya ikaw babae ka manligaw!",
+                    image: "https://picsum.photos/seed/polygamy5/300/200.jpg"
+                },
+                {
+                    number: 6,
+                    title: "Pagmamahal Minamadali",
+                    description: "Love is blind isa kang salot sa lipunan... dapat babae manligaw!",
+                    image: "https://picsum.photos/seed/polygamy6/300/200.jpg"
+                },
+                {
+                    number: 7,
+                    title: "Utak na May Saltik",
+                    description: "Ulo hirap mong mahalin 1 is to 1 nakakapagod ka madugo...",
+                    image: "https://picsum.photos/seed/polygamy7/300/200.jpg"
+                },
+                {
+                    number: 8,
+                    title: "Consent at Maturity",
+                    description: "Polygamy maturity oo lahat may consent... pasensyahan tayo kung kayo adultery!",
+                    image: "https://picsum.photos/seed/polygamy8/300/200.jpg"
+                },
+                {
+                    number: 9,
+                    title: "Putangina Mo Mahal Ko Sila",
+                    description: "Mahal nila ako marami akong nanay kaya wag kang duwag tirahin ko utak mo!",
+                    image: "https://picsum.photos/seed/polygamy9/300/200.jpg"
+                },
+                {
+                    number: 10,
+                    title: "Isabatas itong 69.69 Artikulo",
+                    description: "Ako president polygamy sa Pilipinas ngayon din!!!!!!",
+                    image: "https://picsum.photos/seed/polygamy10/300/200.jpg"
+                }
+            ];
+
+            const speakText = (text) => {
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'tl-PH';
+                    utterance.rate = 0.9;
+                    utterance.pitch = 1;
+                    speechSynthesis.speak(utterance);
+                }
+            };
+
+            return (
+                <div className="max-w-4xl mx-auto bg-gray-900 rounded-lg shadow-xl overflow-hidden">
+                    <div className="p-6 border-b border-blue-800">
+                        <h1 className="text-3xl font-bold text-center mb-2">10 Commandments ng Polygamy ni King Solomon</h1>
+                        <p className="text-center text-gray-400">Ang tunay na pagmamahal minamadali o hinihintay...</p>
+                    </div>
+                    
+                    <div className="overflow-x-auto">
+                        <table className="w-full">
+                            <thead className="bg-gray-800">
+                                <tr>
+                                    <th className="py-3 px-4 text-left">#</th>
+                                    <th className="py-3 px-4 text-left">Title</th>
+                                    <th className="py-3 px-4 text-left">Description</th>
+                                    <th className="py-3 px-4 text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {commandments.map((cmd) => (
+                                    <tr 
+                                        key={cmd.number} 
+                                        className={`commandment-row border-b border-gray-700 hover:bg-gray-800 cursor-pointer ${selectedCommandment === cmd.number ? 'glow-effect' : ''}`}
+                                        onClick={() => {
+                                            setSelectedCommandment(cmd.number);
+                                            setTimeout(() => {
+                                                speakText(`${cmd.title}. ${cmd.description}`);
+                                            }, 500);
+                                        }}
+                                    >
+                                        <td className="py-4 px-4">{cmd.number}</td>
+                                        <td className="py-4 px-4 font-semibold">{cmd.title}</td>
+                                        <td className="py-4 px-4 max-w-md">{cmd.description}</td>
+                                        <td className="py-4 px-4 text-center">
+                                            <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition duration-300">
+                                                View Image
+                                            </button>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    {selectedCommandment && (
+                        <div className="p-6 mt-4 bg-gray-800 rounded-lg relative">
+                            <div className="flex justify-between items-start">
+                                <div>
+                                    <h3 className="text-xl font-bold mb-2 color-cycle">
+                                        Commandment #{selectedCommandment}: {commandments[selectedCommandment-1].title}
+                                    </h3>
+                                    <p className="mb-4">{commandments[selectedCommandment-1].description}</p>
+                                    <button 
+                                        onClick={() => {
+                                            setSelectedCommandment(null);
+                                            speechSynthesis.cancel();
+                                        }}
+                                        className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded transition duration-300"
+                                    >
+                                        Close
+                                    </button>
+                                </div>
+                                <div className="image-container show ml-4">
+                                    <img 
+                                        src={commandments[selectedCommandment-1].image} 
+                                        alt={`Commandment ${selectedCommandment}`} 
+                                        className="rounded-lg shadow-lg hue-shift"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                    
+                    <div className="p-6 text-center text-sm text-gray-500">
+                        <p>"Ang pag-ibig ay daynimiko parang letrang A..."</p>
+                    </div>
+                </div>
+            );
+        };
+
+        // React hooks setup
+        const { useState } = React;
+
+        // Render the app
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
